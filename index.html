@@ -23320,7 +23320,8 @@ dialog {
       });
 
       // 2) Transport principal du lot (étape Transport du workflow de base)
-      const baseTrnCost = Math.round(trn(o));
+      const baseMode = o.mode === "hire" ? "hire" : "own";
+      const baseTrnCost = Math.round(tr(o, baseMode) || 0);
       const baseTrnDone = o.stage >= 3 || !!(o.wSteps && o.wSteps.trn && o.wSteps.trn.saved);
       if (o.stage >= 1 || o.tid || o.truck || baseTrnCost > 0 || baseTrnDone) {
         const mode = o.mode === "hire" ? "hire" : "own";
